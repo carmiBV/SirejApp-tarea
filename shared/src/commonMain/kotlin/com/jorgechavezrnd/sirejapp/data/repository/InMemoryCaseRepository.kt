@@ -28,9 +28,10 @@ class InMemoryCaseRepository(
         return cases.map { list ->
             list.filter { case ->
                 val matchesQuery = normalizedQuery.isEmpty() ||
-                    case.caseNumber.contains(normalizedQuery, ignoreCase = true) ||
-                    case.court.contains(normalizedQuery, ignoreCase = true) ||
-                    case.matter.contains(normalizedQuery, ignoreCase = true)
+                        case.caseNumber.contains(normalizedQuery, ignoreCase = true) ||
+                        case.court.contains(normalizedQuery, ignoreCase = true) ||
+                        case.assignedJudge.contains(normalizedQuery, ignoreCase = true) ||
+                        case.matter.contains(normalizedQuery, ignoreCase = true)
                 val matchesStatus = !applyStatus || case.status.equals(statusFilter, ignoreCase = true)
                 matchesQuery && matchesStatus
             }
@@ -64,6 +65,7 @@ class InMemoryCaseRepository(
                 id = "CASE-101",
                 caseNumber = "EXP-2026-LPZ-012",
                 court = "Juzgado Público Civil y Comercial 1º de La Paz",
+                assignedJudge = "Dr. Marco Antonio Quispe",
                 matter = "Civil",
                 status = CaseStatus.IN_PROGRESS,
                 summary = "Demanda de cumplimiento de contrato de compraventa de inmueble en la zona de Sopocachi.",
@@ -73,6 +75,7 @@ class InMemoryCaseRepository(
                 id = "CASE-102",
                 caseNumber = "EXP-2026-SCZ-104",
                 court = "Tribunal de Sentencia Penal 2º de Santa Cruz",
+                assignedJudge = "Dra. Patricia Morales Roca",
                 matter = "Penal",
                 status = CaseStatus.ON_APPEAL,
                 summary = "Proceso penal por estafa agravada; sentencia condenatoria recurrida en apelación restringida.",
@@ -82,6 +85,7 @@ class InMemoryCaseRepository(
                 id = "CASE-103",
                 caseNumber = "EXP-2026-CBB-088",
                 court = "Juzgado Público de Familia 3º de Cochabamba",
+                assignedJudge = "Dr. Luis Fernando Vargas",
                 matter = "Familiar",
                 status = CaseStatus.RESOLVED,
                 summary = "Asistencia familiar y régimen de visitas; resolución homologando acuerdo de partes.",
@@ -91,6 +95,7 @@ class InMemoryCaseRepository(
                 id = "CASE-104",
                 caseNumber = "EXP-2026-ORU-045",
                 court = "Juzgado de Trabajo y Seguridad Social 1º de Oruro",
+                assignedJudge = "Dra. Sonia Elena Mamani",
                 matter = "Laboral",
                 status = CaseStatus.IN_PROGRESS,
                 summary = "Demanda de pago de beneficios sociales e indemnización por despido injustificado.",
@@ -100,6 +105,7 @@ class InMemoryCaseRepository(
                 id = "CASE-105",
                 caseNumber = "EXP-2026-CHQ-023",
                 court = "Juzgado Público Civil y Comercial 4º de Sucre",
+                assignedJudge = "Dr. Carlos Alberto Mendoza",
                 matter = "Civil",
                 status = CaseStatus.RESOLVED,
                 summary = "Acción de usucapión decenal sobre predio urbano; sentencia ejecutoriada.",

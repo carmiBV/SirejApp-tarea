@@ -67,6 +67,7 @@ fun CaseFormScreen(
         onBack = onBack,
         onCaseNumberChange = viewModel::onCaseNumberChange,
         onCourtChange = viewModel::onCourtChange,
+        onAssignedJudgeChange = viewModel::onAssignedJudgeChange,
         onMatterChange = viewModel::onMatterChange,
         onStatusChange = viewModel::onStatusChange,
         onSummaryChange = viewModel::onSummaryChange,
@@ -86,6 +87,7 @@ fun CaseFormContent(
     onBack: () -> Unit,
     onCaseNumberChange: (String) -> Unit,
     onCourtChange: (String) -> Unit,
+    onAssignedJudgeChange: (String) -> Unit,
     onMatterChange: (String) -> Unit,
     onStatusChange: (String) -> Unit,
     onSummaryChange: (String) -> Unit,
@@ -128,6 +130,7 @@ fun CaseFormContent(
                 uiState = uiState,
                 onCaseNumberChange = onCaseNumberChange,
                 onCourtChange = onCourtChange,
+                onAssignedJudgeChange = onAssignedJudgeChange,
                 onMatterChange = onMatterChange,
                 onStatusChange = onStatusChange,
                 onSummaryChange = onSummaryChange,
@@ -154,6 +157,7 @@ private fun FormFields(
     uiState: CaseFormUiState,
     onCaseNumberChange: (String) -> Unit,
     onCourtChange: (String) -> Unit,
+    onAssignedJudgeChange: (String) -> Unit,
     onMatterChange: (String) -> Unit,
     onStatusChange: (String) -> Unit,
     onSummaryChange: (String) -> Unit,
@@ -199,6 +203,21 @@ private fun FormFields(
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
+                imeAction = ImeAction.Next,
+            ),
+        )
+
+        OutlinedTextField(
+            value = uiState.assignedJudge,
+            onValueChange = onAssignedJudgeChange,
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Juez / Jueza asignado") },
+            placeholder = { Text("Dr. / Dra. Nombre y Apellido") },
+            isError = uiState.assignedJudgeError != null,
+            supportingText = uiState.assignedJudgeError?.let { error -> { Text(error) } },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Words,
                 imeAction = ImeAction.Next,
             ),
         )

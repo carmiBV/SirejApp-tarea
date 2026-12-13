@@ -43,6 +43,7 @@ class SqlDelightCaseRepository(database: SirejDatabase) : CaseRepository {
                 id = judicialCase.id,
                 caseNumber = judicialCase.caseNumber,
                 court = judicialCase.court,
+                assignedJudge = judicialCase.assignedJudge,
                 matter = judicialCase.matter,
                 status = judicialCase.status,
                 summary = judicialCase.summary,
@@ -56,6 +57,7 @@ class SqlDelightCaseRepository(database: SirejDatabase) : CaseRepository {
             queries.updateCase(
                 caseNumber = judicialCase.caseNumber,
                 court = judicialCase.court,
+                assignedJudge = judicialCase.assignedJudge,
                 matter = judicialCase.matter,
                 status = judicialCase.status,
                 summary = judicialCase.summary,
@@ -83,6 +85,7 @@ private fun JudicialCaseEntity.toDomain(): JudicialCase = JudicialCase(
     id = id,
     caseNumber = caseNumber,
     court = court,
+    assignedJudge = assignedJudge,
     matter = matter,
     status = status,
     summary = summary,

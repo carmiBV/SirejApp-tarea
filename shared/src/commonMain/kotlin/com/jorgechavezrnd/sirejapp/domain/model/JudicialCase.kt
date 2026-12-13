@@ -7,6 +7,7 @@ data class JudicialCase(
     val id: String,
     val caseNumber: String,
     val court: String,
+    val assignedJudge: String,
     val matter: String,
     val status: String,
     val summary: String,

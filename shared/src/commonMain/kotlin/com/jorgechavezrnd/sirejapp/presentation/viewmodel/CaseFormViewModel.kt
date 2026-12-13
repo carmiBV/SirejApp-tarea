@@ -57,6 +57,7 @@ class CaseFormViewModel(
                     isLoading = false,
                     caseNumber = judicialCase.caseNumber,
                     court = judicialCase.court,
+                    assignedJudge = judicialCase.assignedJudge,
                     matter = judicialCase.matter,
                     status = judicialCase.status,
                     summary = judicialCase.summary,
@@ -73,6 +74,10 @@ class CaseFormViewModel(
 
     fun onCourtChange(value: String) {
         uiState = uiState.copy(court = value, courtError = null)
+    }
+
+    fun onAssignedJudgeChange(value: String) {
+        uiState = uiState.copy(assignedJudge = value, assignedJudgeError = null)
     }
 
     fun onMatterChange(value: String) {
@@ -92,19 +97,22 @@ class CaseFormViewModel(
 
         val caseNumber = uiState.caseNumber.trim().uppercase()
         val court = uiState.court.trim()
+        val assignedJudge = uiState.assignedJudge.trim()
         val summary = uiState.summary.trim()
 
         val caseNumberError = if (caseNumber.isEmpty()) "El número de expediente es obligatorio" else null
         val courtError = if (court.isEmpty()) "El juzgado es obligatorio" else null
+        val assignedJudgeError = if (assignedJudge.isEmpty()) "El juez o jueza asignado es obligatorio" else null
         val summaryError = if (summary.isEmpty()) "El resumen es obligatorio" else null
 
         uiState = uiState.copy(
             caseNumberError = caseNumberError,
             courtError = courtError,
+            assignedJudgeError = assignedJudgeError,
             summaryError = summaryError,
             errorMessage = null,
         )
-        if (caseNumberError != null || courtError != null || summaryError != null) return
+        if (caseNumberError != null || courtError != null || assignedJudgeError != null || summaryError != null) return
 
         uiState = uiState.copy(isSaving = true)
         viewModelScope.launch {
@@ -121,6 +129,7 @@ class CaseFormViewModel(
                     id = caseId ?: newCaseId(),
                     caseNumber = caseNumber,
                     court = court,
+                    assignedJudge = assignedJudge,
                     matter = uiState.matter,
                     status = uiState.status,
                     summary = summary,
